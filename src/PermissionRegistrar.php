@@ -298,7 +298,7 @@ class PermissionRegistrar
             return;
         }
 
-        if ($permission->getCasts() !== [$permission->getKeyName() => 'int']) {
+        if (($permission->getCasts()[$permission->getKeyName()] ?? null) !== 'int') {
             return;
         }
 
@@ -377,7 +377,7 @@ class PermissionRegistrar
         // Returned models are shared and mutable, even after syncOriginal().
         // Checking only the candidate would miss an earlier model renamed to match it.
         foreach ($this->returnedPermissions as [$permission, $attributes]) {
-            if ($permission->getCasts() !== [$permission->getKeyName() => 'int'] || $permission->getAttributes() !== $attributes) {
+            if (($permission->getCasts()[$permission->getKeyName()] ?? null) !== 'int' || $permission->getAttributes() !== $attributes) {
                 $this->permissionsLookupIndex = $this->returnedPermissions = [];
 
                 return false;
